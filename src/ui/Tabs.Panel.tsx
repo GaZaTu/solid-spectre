@@ -42,13 +42,13 @@ function TabsPanel_(props: Props & ComponentProps<"div">) {
         {fml.header}
       </TabsItem>
 
-      <Portal mount={radioGroup.bodyNode()}>
-        <Show when={active()}>
+      <Show when={active()}>
+        <Portal mount={radioGroup.bodyNode()}>
           <div {..._props} id={panelId()} role="tabpanel" aria-labelledby={id()}>
             {fml.children}
           </div>
-        </Show>
-      </Portal>
+        </Portal>
+      </Show>
     </>
   )
 }

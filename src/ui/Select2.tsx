@@ -59,8 +59,6 @@ function Select2_(props: Props & Omit<ComponentProps<"input">, "onselect" | "onS
   })
 
   const handleSelect = (option: any) => {
-    console.log("handleSelect", option)
-
     void (fml.onselect as any)?.(option)
 
     if (!_props.name) {
@@ -93,20 +91,23 @@ function Select2_(props: Props & Omit<ComponentProps<"input">, "onselect" | "onS
 
       const maxHeight = 250
 
-      const openAbove = (() => {
-        const bodyRect = document.body.getBoundingClientRect()
-        const inputRect = input.getBoundingClientRect()
+      const inputRect = input.getBoundingClientRect()
 
-        return (inputRect.bottom + maxHeight) > bodyRect.height
+      const left = inputRect.left
+      const top = inputRect.top + input.offsetHeight
+      const width = input.offsetWidth
+
+      const topAdjusted = (() => {
+        const bottom = top + maxHeight
+        if (bottom > window.innerHeight) {
+          return top - (bottom - window.innerHeight)
+        } else {
+          return top
+        }
       })()
 
-      const left = input.offsetLeft
-      const top = input.offsetTop + input.offsetHeight
-      const width = input.offsetWidth
-      const bottom = (input.offsetParent?.clientHeight ?? 0) - input.offsetTop
-
       return (
-        <Menu id={menuId} style={{ "position": "absolute", "left": `${left}px`, ...(openAbove ? { "bottom": `${bottom}px` } : { "top": `${top}px` }), "width": _props.menuWidth ? _props.menuWidth : `${width}px`, "max-height": `${maxHeight}px`, "overflow-y": "auto" }} role="listbox">
+        <Menu id={menuId} style={{ "position": "fixed", "left": `${left}px`, "top": `${topAdjusted}px`, "width": _props.menuWidth ? _props.menuWidth : `${width}px`, "max-height": `${maxHeight}px`, "overflow-y": "auto", "z-index": "var(--zindex-5)" }} role="listbox">
           <For each={_props.options}>
             {(option, index) => (
               <Menu.Item id={`${menuId}-${index()}`} onmousedown={() => handleSelect(option)} active={_props.keyofOption(option) === _props.keyofOption(selected())} focused={index() === focusedOptionIndex()} role="option">

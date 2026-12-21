@@ -1,3 +1,6 @@
+// css
+import "./Autocomplete.css"
+// js
 import { createOptions as _createOptions, createSelect } from "@gazatu/solid-select"
 import { ComponentProps, For, JSX, JSXElement, Show, createEffect, createMemo, createRenderEffect, createSignal, createUniqueId, mergeProps, on, splitProps, useContext } from "solid-js"
 import { classnames } from "../util/classnames"
@@ -9,8 +12,6 @@ import { FormContext } from "./Form.Context"
 import { FormGroupContext } from "./Form.Group.Context"
 import { Input } from "./Input"
 import { Menu } from "./Menu"
-// css
-import "./Autocomplete.css"
 
 interface CreateOptionsConfig {
   key?: string
